@@ -95,4 +95,4 @@ Academic supervisor: Louis Gerville-Reache.
 - [OECD PISA 2022 database](https://www.oecd.org/en/data/datasets/pisa-2022-database.html)
 - [OECD PISA analysis methodology](https://www.oecd.org/en/about/programmes/pisa/how-to-prepare-and-analyse-the-pisa-database.html)
 
-Private portfolio draft of a collaborative academic project. Publication of collective material is subject to team agreement.
+Portfolio edition of a collaborative academic project, shared with the agreement of the team. The original course data are not included.
