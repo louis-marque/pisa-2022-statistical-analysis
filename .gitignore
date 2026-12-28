@@ -4,4 +4,3 @@ data/*
 .RData
 .Rproj.user/
 results/
-figures/original_*.png

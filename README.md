@@ -1,38 +1,42 @@
 # Digital Device Use and Academic Performance
 
-**ENSAI — First-year group statistics project (2025–2026)**
+**ENSAI — First-year group statistics project (2025–2026) | R | OECD PISA 2022**
 
-An exploratory statistical study of the relationship between digital device use and academic performance, based on the OECD PISA 2022 survey. Our study used a prepared dataset of 613,744 student records.
+An exploratory study of the relationship between digital device use and academic performance based on 613,744 student records in the team's prepared dataset.
 
-## The project
-
-We investigated three questions:
-
-- How is access to digital devices at home associated with academic performance?
-- How do educational and recreational screen use relate to student scores?
-- Can we identify distinct profiles of students using multivariate methods?
-
-Our approach combined exploratory data analysis, bivariate comparisons, ANOVA, multiple correspondence analysis (MCA) and K-means clustering in R.
+We investigated device ownership, educational and recreational screen time, and profiles of students using descriptive statistics, bivariate comparisons, ANOVA, multiple correspondence analysis (MCA), and K-means clustering.
 
 ## My contribution
 
-I contributed to the selection of variables, the statistical analyses and the written report. I focused particularly on the bivariate analysis of recreational activities (video games, social media, internet use, messaging and tutorials/podcasts), including distributions by daily screen time and associations with academic scores. I also explored multiple correspondence analysis of these activities.
+I contributed to variable selection, statistical analysis and report writing. My main contribution was the bivariate study of recreational digital activities: video games, social media, internet use, messaging, and tutorials/podcasts. I also explored multivariate relationships between these activities. The other analyses below are team work, not individual achievements.
 
-The original Quarto notebook I worked on is preserved in [analysis/save_louis.qmd](analysis/save_louis.qmd).
+## Selected analyses and original results
 
-### Recreational screen use
+### 1. Recreational digital activities
 
-![Distribution of daily recreational screen time](figures/activity_distribution.png)
+The team compared daily usage categories and the distribution of composite academic scores, using stacked proportions, density plots, and ANOVA with eta-squared as an effect-size measure.
 
-The share of time spent on digital devices varies considerably by activity. The figure excludes missing answers.
+![Daily activity distribution — original report, figure 9](figures/diagramme_activites_numeriques.png)
 
-![Score density by daily time watching tutorials or listening to podcasts](figures/tutorial_score_density.png)
+![Academic score density by time spent on tutorials and podcasts — original report, figure 10](figures/densites_tutoriels_podcasts_notes.png)
 
-The distribution of academic scores differed between reported usage categories. In the original one-way ANOVA, the effect sizes (eta-squared) were approximately 0.10–0.13 when missing answers were treated as a category. The two figures above have been regenerated from the original prepared R data using the original category definitions.
+[Full density plot from the report appendix](figures/densites_activites_numeriques_notes.png) · [R analysis](analysis/03_recreational_use.R)
 
-### Multivariate analysis — team results
+### 2. Device ownership and educational use
 
-The group applied MCA to device ownership, screen-time categories and performance quartiles. The first two components explained approximately 23% of inertia.
+The team investigated access to devices at home and screen use during schoolwork, comparing academic scores by frequency of use in reading, mathematics and science. The analyses included Cramér's V, ANOVA and Tukey post-hoc comparisons.
+
+![Distribution of device ownership — original report, figure 1](figures/BarplotQteAppareils.jpeg)
+
+[Screen time boxplots (figure 7)](figures/boxplots_temps_travail_uniforme.png) · [Subject-specific boxplots (figure 8)](figures/boxplots_mieux.png)
+
+[R: device access](analysis/01_device_access.R) · [R: educational use](analysis/02_educational_use.R)
+
+### 3. Multivariate analysis
+
+Multiple correspondence analysis combined device ownership, screen-time categories and performance quartiles. The first two axes explained approximately 23% of inertia.
+
+![MCA variable categories — original report, figure 13](figures/ACM_partie_3.png)
 
 K-means on the first five MCA dimensions produced three profiles, with the following mean composite scores in the original report:
 
@@ -42,28 +46,43 @@ K-means on the first five MCA dimensions produced three profiles, with the follo
 | 2 | 433.9 |
 | 3 | 408.5 |
 
-Performance quartiles were included in the MCA, so these differences are descriptive, not independent predictive validation.
+![K-means — original report, figure 15](figures/kmeans2.png)
 
-## Repository
+[R: MCA](analysis/04_mca.R) · [R: recovered K-means notebook](analysis/05_kmeans.R)
 
-- `analysis/save_louis.qmd`: original Quarto notebook, unchanged.
-- `analysis/recreational_activities.R`: lightly organised R version of the recreational analysis, preserving the original methods and libraries.
-- `figures/`: selected figures regenerated from the prepared dataset.
-- `checks/`: optional later verification scripts, separate from the original project.
+Performance quartiles were active variables in the MCA, so these differences are descriptive, not independent predictive validation.
 
-The original workflow used R, dplyr, tidyr, ggplot2, FactoMineR, factoextra and Quarto.
+## Code and reproducibility
 
-To run the organised script, use the authorised local copy of `BDD_44v.rds`:
+This repository is a selected portfolio edition, not a copy of the development workspace. The five R scripts extract the relevant original Quarto code; file paths, plot saving and minor presentation details were organised for standalone use. The images displayed above are the actual files embedded in the final group report, not regenerated illustrations.
 
-```bash
-Rscript analysis/recreational_activities.R /path/to/BDD_44v.rds
+| Script | Original source | Scope |
+| --- | --- | --- |
+| `01_device_access.R` | `Rapport/RapportMalo.qmd` | Ownership proportions and Cramér's V |
+| `02_educational_use.R` | `Rapport/rapportMathis.qmd` | Educational screen time, ANOVA, Tukey, boxplots |
+| `03_recreational_use.R` | `Rapport/RapportLouis.qmd` | Stacked proportions, ANOVA, eta-squared, densities |
+| `04_mca.R` | `QUARTO/romain.qmd` | Original recoding, MCA and visualisation |
+| `05_kmeans.R` | `Rapport/kmeans.qmd` | Recovered single-start K-means and cluster means |
+
+Run from the root with the original prepared RDS files in an authorised local directory:
+
+```r
+install.packages(c("dplyr", "tidyr", "ggplot2", "scales", "reshape2",
+                   "patchwork", "lsr", "FactoMineR", "factoextra",
+                   "forcats", "tibble", "ggrepel", "corrplot"))
 ```
 
-The dataset is not distributed in this repository. See [data instructions](data/README.md). The optional verification uses base R and was tested on the original RDS; the package-based reorganised script has been syntax-checked only.
+```bash
+Rscript analysis/03_recreational_use.R /path/to/data
+```
+
+Other scripts use the same directory argument. Generated graphics are written to `results/`, leaving the original figures intact. See [data instructions](data/README.md).
+
+The final Quarto report embedded static images made during the analysis; its compilation alone does not reproduce those analyses. Exact final plotting code could not be located for every figure: the single tutorial density panel is derived from the team's original five-panel code; some plot styling differs. The recovered K-means notebook uses one seeded start, whereas the final report describes averaging centroids over 1,000 runs. It is not claimed to reproduce the exact published clusters. All five extracted scripts passed R syntax checks; the required external packages were not available for a full execution of these extracts.
 
 ## Limitations
 
-This was an exploratory student project. The analyses do not establish causal relationships. Missing responses, socioeconomic factors and country differences may affect the results. The exploratory score averages plausible values at student level and calculations do not account for survey weights; this is not the OECD procedure for population-level proficiency inference.
+This was an exploratory student project. Associations do not establish causality. Missing responses, socioeconomic factors and country differences may affect results. The exploratory score averages plausible values at student level and does not apply the survey weights; this is not the OECD procedure for population-level proficiency inference.
 
 ## Credits and data
 
@@ -76,4 +95,4 @@ Academic supervisor: Louis Gerville-Reache.
 - [OECD PISA 2022 database](https://www.oecd.org/en/data/datasets/pisa-2022-database.html)
 - [OECD PISA analysis methodology](https://www.oecd.org/en/about/programmes/pisa/how-to-prepare-and-analyse-the-pisa-database.html)
 
-This is a private portfolio draft of a collaborative academic project. It is not a replacement for the original group repository. Publication and reuse of collective material require agreement from the team.
+Private portfolio draft of a collaborative academic project. Publication of collective material is subject to team agreement.
